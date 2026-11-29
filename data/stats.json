@@ -1,0 +1,33 @@
+{
+  "updated": "2026-11-28",
+  "lc": {
+    "solved": 511,
+    "easy": 310,
+    "medium": 190,
+    "hard": 11,
+    "rating": 1502,
+    "top": 44.24,
+    "contests": 12,
+    "streak": 104
+  },
+  "cf": {
+    "solved": 522,
+    "rating": 1048,
+    "maxRating": 1161,
+    "rank": "newbie",
+    "contests": 38
+  },
+  "cc": {
+    "rating": 1375,
+    "maxRating": 1448,
+    "stars": 2,
+    "contests": 21,
+    "solved": 77
+  },
+  "gh": {
+    "prs": 24,
+    "merged": 7,
+    "open": 7,
+    "repos": 12
+  }
+}

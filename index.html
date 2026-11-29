@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sagar Kumar — ICPC Regionalist · C++ Competitive Programmer · MERN Developer</title>
+<meta name="description" content="Sagar Kumar — ICPC Regionalist (Team HariAnanta, Kanpur), C++ competitive programmer with 1,000+ problems solved, MERN developer and open-source contributor. B.Tech CSE (AI &amp; ML), Mirai School of Technology.">
+<meta name="author" content="Sagar Kumar">
+<meta name="theme-color" content="#05070a">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Sagar Kumar — ICPC Regionalist · Competitive Programmer · MERN Developer">
+<meta property="og:description" content="ICPC Regionalist, 1,000+ problems solved in C++, full-stack MERN projects and open-source pull requests.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2305070a'/%3E%3Ccircle cx='32' cy='32' r='13' fill='%23e0231c'/%3E%3Ccircle cx='32' cy='32' r='21' fill='none' stroke='%23dfe7e0' stroke-opacity='.5' stroke-width='1.5'/%3E%3C/svg%3E">
+<link rel="preload" href="./fonts/fraunces-latin-opsz.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="./css/style.css">
+<script type="importmap">
+{
+  "imports": {
+    "three": "./vendor/three/three.module.min.js",
+    "three/addons/": "./vendor/three/addons/"
+  }
+}
+</script>
+<script type="module" src="./js/main.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#home-title">Skip to content</a>
+
+<canvas id="gl" aria-hidden="true"></canvas>
+<div id="fg" class="fg" aria-hidden="true">
+  <!-- 01 · observatory dish -->
+  <svg class="fg__layer" data-fg="0" viewBox="0 0 1600 360" preserveAspectRatio="xMinYMax slice">
+    <g fill="#04060a" stroke="rgba(223,231,224,.10)" stroke-width="1.2">
+      <path d="M0 360V300C120 288 240 296 360 284C470 274 560 290 680 300C760 306 820 318 900 330L900 360Z"/>
+      <path d="M232 296L262 196L292 296Z"/>
+      <path d="M150 206C176 128 262 84 352 110C340 160 300 206 236 222C200 230 168 224 150 206Z"/>
+      <path d="M250 150L322 86" fill="none"/>
+      <circle cx="326" cy="83" r="5"/>
+      <path d="M1180 360V318C1260 306 1350 312 1440 300C1500 292 1560 296 1600 300V360Z"/>
+      <path d="M1384 304V214M1384 214L1362 304M1384 214L1406 304" fill="none"/>
+      <path d="M1346 224C1356 182 1412 168 1436 196C1416 214 1378 228 1346 224Z"/>
+    </g>
+  </svg>
+  <!-- 02 · solar-panel edge -->
+  <svg class="fg__layer" data-fg="1" viewBox="0 0 1600 360" preserveAspectRatio="xMaxYMax slice">
+    <g fill="#04060a" stroke="rgba(223,231,224,.12)" stroke-width="1">
+      <path d="M760 360L1040 236L1600 214V360Z"/>
+      <path d="M1040 236L1600 214M1110 233L1600 236M1180 230L1600 258M1250 227L1600 280M1320 224L1600 302M1390 221L1600 324M1460 218L1600 346" fill="none"/>
+      <path d="M900 300L1600 268M840 330L1600 300" fill="none" stroke-opacity=".6"/>
+      <path d="M700 360L730 300L760 360Z"/>
+    </g>
+  </svg>
+  <!-- 03 · drifting debris -->
+  <svg class="fg__layer" data-fg="2" viewBox="0 0 1600 360" preserveAspectRatio="xMidYMax slice">
+    <g fill="#05070b" stroke="rgba(223,231,224,.10)" stroke-width="1">
+      <path d="M90 320L132 286L190 292L214 330L168 356L108 350Z"/>
+      <path d="M380 250L404 236L432 246L430 270L402 278Z"/>
+      <path d="M1260 330L1310 284L1380 288L1424 326L1390 360L1290 360Z"/>
+      <path d="M1100 226L1118 214L1140 222L1136 240L1114 244Z"/>
+      <path d="M640 342L660 328L688 334L690 352L664 360Z"/>
+      <path d="M1500 250L1514 240L1532 248L1526 262L1508 264Z"/>
+    </g>
+  </svg>
+  <!-- 04 · probe boom and antenna -->
+  <svg class="fg__layer" data-fg="3" viewBox="0 0 1600 360" preserveAspectRatio="xMinYMax slice">
+    <g fill="#04060a" stroke="rgba(223,231,224,.11)" stroke-width="1.1">
+      <path d="M0 360V250L180 236L260 250L300 300L300 360Z"/>
+      <path d="M260 262L760 196" fill="none"/>
+      <path d="M380 246L402 216L426 242Z"/>
+      <path d="M560 222L580 206L604 220Z"/>
+      <path d="M40 236C60 170 150 140 214 168C196 206 150 236 40 236Z"/>
+      <path d="M128 200L170 150" fill="none"/>
+    </g>
+  </svg>
+  <!-- 05 · dust filaments -->
+  <svg class="fg__layer" data-fg="4" viewBox="0 0 1600 360" preserveAspectRatio="xMidYMax slice">
+    <g fill="#05060c">
+      <path d="M0 360V280C80 250 140 262 210 236C260 218 290 160 330 150C360 200 352 252 400 280C470 320 560 300 640 320C700 334 760 350 800 360Z" opacity=".95"/>
+      <path d="M1600 360V250C1540 236 1500 180 1470 120C1446 170 1440 230 1400 262C1340 300 1260 296 1200 320C1150 340 1110 352 1080 360Z" opacity=".95"/>
+    </g>
+    <g fill="none" stroke="rgba(255,138,38,.16)" stroke-width="1">
+      <path d="M210 236C260 218 290 160 330 150"/>
+      <path d="M1400 262C1440 230 1446 170 1470 120"/>
+    </g>
+  </svg>
+  <!-- 06 · fragments -->
+  <svg class="fg__layer" data-fg="5" viewBox="0 0 1600 360" preserveAspectRatio="xMidYMax slice">
+    <g fill="#040509" stroke="rgba(224,35,28,.16)" stroke-width="1">
+      <path d="M40 360L96 300L170 316L200 360Z"/>
+      <path d="M300 286L318 272L338 282L330 300L310 302Z"/>
+      <path d="M1440 360L1480 296L1560 290L1600 320V360Z"/>
+      <path d="M1180 300L1196 288L1214 296L1206 312Z"/>
+      <path d="M860 340L872 330L888 336L882 350Z"/>
+    </g>
+  </svg>
+</div>
+<div id="labels" class="labels" aria-hidden="true"></div>
+<div id="veil" class="veil" aria-hidden="true"></div>
+<div class="cursor" id="cursor" aria-hidden="true"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div id="pre" class="pre" role="status" aria-live="polite">
+  <div class="pre__in">
+    <p class="pre__title">Sagar Kumar</p>
+    <div class="pre__bar"><i id="pre-fill"></i></div>
+    <p class="pre__meta"><span id="pre-step">Gathering the dark</span><b><span id="pre-pct">0</span>%</b></p>
+  </div>
+</div>
+
+<!-- shared icon sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-mail" viewBox="0 0 24 24"><path d="M3.5 6.5h17v11h-17z M3.5 7l8.5 6.5L20.5 7" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M7.2 3.8l2.6.4 1.2 3.8-1.9 1.3a10.6 10.6 0 0 0 5.6 5.6l1.3-1.9 3.8 1.2.4 2.6c-.2 1.5-1.4 2.6-2.9 2.6C10.6 19.4 4.6 13.4 4.6 6.7c0-1.5 1.1-2.7 2.6-2.9z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></symbol>
+  <symbol id="i-github" viewBox="0 0 24 24"><path d="M12 2.8a9.4 9.4 0 0 0-3 18.3c.5.1.6-.2.6-.5v-1.7c-2.6.6-3.2-1.2-3.2-1.2-.4-1.1-1-1.4-1-1.4-.9-.6 0-.6 0-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1 2.8.8.1-.6.4-1 .6-1.3-2.1-.2-4.3-1-4.3-4.6 0-1 .4-1.9 1-2.5-.1-.3-.4-1.2.1-2.5 0 0 .8-.3 2.6 1a9 9 0 0 1 4.7 0c1.8-1.3 2.6-1 2.6-1 .5 1.3.2 2.2.1 2.5.6.7 1 1.5 1 2.5 0 3.6-2.2 4.4-4.3 4.6.3.3.6.9.6 1.8v2.6c0 .3.2.6.7.5A9.4 9.4 0 0 0 12 2.8z" fill="currentColor"/></symbol>
+  <symbol id="i-cf" viewBox="0 0 24 24"><rect x="2" y="8.5" width="5.2" height="12.5" rx="1.3" fill="#f7c843"/><rect x="9.4" y="3" width="5.2" height="18" rx="1.3" fill="#1e7bc0"/><rect x="16.8" y="10.5" width="5.2" height="10.5" rx="1.3" fill="#d9343a"/></symbol>
+  <symbol id="i-lc" viewBox="0 0 24 24"><path d="M14.6 3.2 6.4 11.4a2 2 0 0 0 0 2.8l6.2 6.2a2 2 0 0 0 2.8 0l1.7-1.7" fill="none" stroke="#ffa116" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M10.4 12.8h8.8" stroke="#b3b3b3" stroke-width="2.4" stroke-linecap="round"/><path d="M14.6 3.2 9.3 8.5" stroke="#dfe7e0" stroke-width="2.4" stroke-linecap="round"/></symbol>
+  <symbol id="i-cc" viewBox="0 0 24 24"><path d="M6.2 14.5a4 4 0 0 1-.4-7.5A5 5 0 0 1 12 3.6a5 5 0 0 1 6.2 3.4 4 4 0 0 1-.4 7.5z" fill="#b98a5e"/><path d="M6.6 15.6h10.8v4a1.4 1.4 0 0 1-1.4 1.4H8a1.4 1.4 0 0 1-1.4-1.4z" fill="#8b5a2b"/><path d="M9.5 15.6v5.4M14.5 15.6v5.4" stroke="#5c3a1a" stroke-width="1"/></symbol>
+  <symbol id="i-in" viewBox="0 0 24 24"><rect x="2.5" y="2.5" width="19" height="19" rx="3.5" fill="#0a66c2"/><path d="M7.6 10.4v6.6M7.6 7.3v.1M11.3 17v-6.6M11.3 13.2c0-1.7 1-2.9 2.6-2.9 1.6 0 2.5 1 2.5 2.9V17" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6.5 3h7.5l4.5 4.5V21h-12z M14 3v4.5h4.5 M9 12h6M9 15.5h6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 14 14"><path d="M3 11 11 3M5 3h6v6" fill="none" stroke="currentColor" stroke-width="1.3"/></symbol>
+  <symbol id="i-badge" viewBox="0 0 24 24"><path d="M12 2.5l2.6 5.2 5.7.8-4.1 4 1 5.7L12 15.5l-5.2 2.7 1-5.7-4.1-4 5.7-.8z" fill="currentColor"/></symbol>
+</svg>
+
+<header class="nav" id="nav">
+  <a class="brand" href="#home">
+    <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><circle cx="16" cy="16" r="6.5" fill="#e0231c"/><circle cx="16" cy="16" r="11.5" fill="none" stroke="#dfe7e0" stroke-opacity=".5"/></svg>
+    <span class="brand__name">Sagar Kumar</span>
+    <span class="badge badge--nav" title="Qualified for the ICPC Regionals, Kanpur site"><svg width="10" height="10" aria-hidden="true"><use href="#i-badge"/></svg>ICPC Regionalist</span>
+  </a>
+  <button class="nav__toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu">
+    <span class="nav__toggle-label">Menu</span><i aria-hidden="true"></i><i aria-hidden="true"></i>
+  </button>
+  <nav class="nav__menu" id="nav-menu" aria-label="Sections">
+    <ol>
+      <li><a href="#home" data-chapter-link="0"><b>01</b> Home</a></li>
+      <li><a href="#icpc" data-chapter-link="1"><b>02</b> ICPC</a></li>
+      <li><a href="#projects" data-chapter-link="2"><b>03</b> Projects</a></li>
+      <li><a href="#coding" data-chapter-link="3"><b>04</b> Coding</a></li>
+      <li><a href="#open-source" data-chapter-link="4"><b>05</b> Open Source</a></li>
+      <li><a href="#stack" data-chapter-link="5"><b>06</b> Stack</a></li>
+      <li><a href="#contact" data-chapter-link="6"><b>07</b> Contact</a></li>
+      <li><a class="nav__resume" href="./resume/Sagar_Kumar_Resume.pdf" target="_blank" rel="noopener">Resume<svg width="10" height="10" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+    </ol>
+  </nav>
+</header>
+
+<nav class="rail" id="rail" aria-label="Section progress">
+  <ol>
+    <li><a href="#home" data-chapter-link="0"><span class="rail__num">01</span><span class="rail__bar"><i></i></span><span class="sr">Home</span></a></li>
+    <li><a href="#icpc" data-chapter-link="1"><span class="rail__num">02</span><span class="rail__bar"><i></i></span><span class="sr">ICPC</span></a></li>
+    <li><a href="#projects" data-chapter-link="2"><span class="rail__num">03</span><span class="rail__bar"><i></i></span><span class="sr">Projects</span></a></li>
+    <li><a href="#coding" data-chapter-link="3"><span class="rail__num">04</span><span class="rail__bar"><i></i></span><span class="sr">Coding profiles</span></a></li>
+    <li><a href="#open-source" data-chapter-link="4"><span class="rail__num">05</span><span class="rail__bar"><i></i></span><span class="sr">Open source</span></a></li>
+    <li><a href="#stack" data-chapter-link="5"><span class="rail__num">06</span><span class="rail__bar"><i></i></span><span class="sr">Tech stack</span></a></li>
+  </ol>
+</nav>
+
+<main id="main">
+
+<!-- ============================================================ 01 · Home (the Sun) -->
+<section class="chapter chapter--hero" id="home" data-chapter="0" aria-labelledby="home-title">
+  <div class="stage">
+    <div class="copy">
+      <div class="sec-head" data-rv>
+        <span class="k"><b>01</b> — B.Tech CSE (AI &amp; ML) · Mirai School of Technology</span><span class="rule"></span><span class="k">2nd year · Delhi NCR</span>
+      </div>
+      <p class="greet" data-rv>Hello, world. I'm<span class="greet__caret" aria-hidden="true"></span></p>
+      <h1 class="display display--hero" id="home-title" tabindex="-1" data-words>Sagar Kumar</h1>
+      <p class="hero-role" data-rv>
+        <span class="badge"><svg width="11" height="11" aria-hidden="true"><use href="#i-badge"/></svg>ICPC Regionalist</span>
+        <span>C++ competitive programmer</span><span>MERN developer</span><span>Open source</span>
+      </p>
+      <p class="lede" data-rv>A second-year CS student who thinks in C++. I write solutions that beat the time limit, build full-stack MERN products that ship, and made it to the ICPC Regionals with Team HariAnanta.</p>
+      <dl class="stats" data-rv>
+        <div><dt>Problems solved</dt><dd><span data-stat="total.solved">1,033</span>+</dd></div>
+        <div><dt>Rated contests</dt><dd data-stat="total.contests">71</dd></div>
+        <div><dt>Open-source PRs</dt><dd data-stat="gh.prs">24</dd></div>
+      </dl>
+      <ul class="links" data-rv aria-label="Profiles">
+        <li><a class="btn btn--primary" href="./resume/Sagar_Kumar_Resume.pdf" target="_blank" rel="noopener"><svg width="15" height="15" aria-hidden="true"><use href="#i-doc"/></svg>Resume</a></li>
+        <li><a class="btn" href="https://github.com/Sagar07Kr" target="_blank" rel="noopener"><svg width="15" height="15" aria-hidden="true"><use href="#i-github"/></svg>GitHub</a></li>
+        <li><a class="btn" href="https://codeforces.com/profile/Sagar01Kr" target="_blank" rel="noopener"><svg class="brand-ico" aria-hidden="true"><use href="#i-cf"/></svg>Codeforces</a></li>
+        <li><a class="btn" href="https://leetcode.com/u/SagarKr01/" target="_blank" rel="noopener"><svg class="brand-ico" aria-hidden="true"><use href="#i-lc"/></svg>LeetCode</a></li>
+        <li><a class="btn" href="https://www.codechef.com/users/sagar07_kr" target="_blank" rel="noopener"><svg class="brand-ico" aria-hidden="true"><use href="#i-cc"/></svg>CodeChef</a></li>
+        <li><a class="btn" href="https://www.linkedin.com/in/sagar-kumar-07a652381/" target="_blank" rel="noopener"><svg class="brand-ico" aria-hidden="true"><use href="#i-in"/></svg>LinkedIn</a></li>
+      </ul>
+    </div>
+    <ol class="chips" data-rv>
+      <li><a href="#icpc"><b>02</b><span>ICPC</span></a></li>
+      <li><a href="#projects"><b>03</b><span>Projects</span></a></li>
+      <li><a href="#coding"><b>04</b><span>Coding</span></a></li>
+      <li><a href="#open-source"><b>05</b><span>Open source</span></a></li>
+      <li><a href="#stack"><b>06</b><span>Stack</span></a></li>
+    </ol>
+    <p class="cue" aria-hidden="true"><span>Scroll</span><span class="cue__track"><i></i></span></p>
+    <p class="vword" aria-hidden="true" style="--len:5">Sagar</p>
+  </div>
+</section>
+
+<!-- ============================================================ 02 · ICPC (the whole system) -->
+<section class="chapter chapter--icpc" id="icpc" data-chapter="1" aria-labelledby="icpc-title">
+  <div class="stage">
+    <div class="copy copy--wide">
+      <div class="sec-head" data-rv>
+        <span class="k"><b>02</b> — ICPC Regionalist</span><span class="rule"></span><span class="k">Kanpur site · 2026</span>
+      </div>
+      <p class="kicker" data-rv>Team</p>
+      <h2 class="display display--team" id="icpc-title" tabindex="-1" data-words>HariAnanta</h2>
+      <p class="lede" data-rv>Qualified for the <strong>ICPC Asia Regionals</strong> at the Kanpur site: three programmers, one keyboard, five hours, and a problem set that rewards the team that thinks clearest under pressure.</p>
+      <ol class="team" data-rv aria-label="Team HariAnanta">
+        <li><span class="team__n">I</span><b>Vikash Kumar</b></li>
+        <li><span class="team__n">II</span><b>Shubham Kumar</b></li>
+        <li class="is-me"><span class="team__n">III</span><b>Sagar Kumar</b><i>this portfolio</i></li>
+      </ol>
+      <figure class="card card--orbits" data-rv>
+        <svg viewBox="0 0 300 70" role="img" aria-labelledby="icpc-t">
+          <title id="icpc-t">The ICPC path: online qualifier, then the Regionals at the Kanpur site, then the Asia West Continent Finals and the World Finals.</title>
+          <path d="M14 34H286" stroke="#dfe7e0" stroke-opacity=".2"/>
+          <path d="M14 34H120" stroke="#e0231c" stroke-width="2"/>
+          <circle cx="14" cy="34" r="4" fill="#e0231c"/>
+          <circle cx="120" cy="34" r="6.5" fill="#e0231c"/><circle cx="120" cy="34" r="11" fill="none" stroke="#e0231c" stroke-opacity=".5"/>
+          <circle cx="206" cy="34" r="4" fill="none" stroke="#dfe7e0" stroke-opacity=".6"/>
+          <circle cx="286" cy="34" r="4" fill="none" stroke="#dfe7e0" stroke-opacity=".6"/>
+          <g font-family="JetBrains Mono, monospace" font-size="7.5" letter-spacing=".5" fill="#aab4ad" text-anchor="middle">
+            <text x="22" y="60" text-anchor="start">QUALIFIER</text><text x="120" y="60" fill="#dfe7e0">REGIONALS · KANPUR</text><text x="206" y="60">CONTINENT</text><text x="282" y="60" text-anchor="end">WORLD</text>
+          </g>
+        </svg>
+        <figcaption>Where Team HariAnanta stands on the ICPC path</figcaption>
+      </figure>
+    </div>
+    <p class="vword" aria-hidden="true" style="--len:4">ICPC</p>
+  </div>
+</section>
+
+<!-- ============================================================ 03 · Projects (inner worlds) -->
+<section class="chapter chapter--projects" id="projects" data-chapter="2" aria-labelledby="projects-title">
+  <div class="stage">
+    <div class="copy copy--wide">
+      <div class="sec-head" data-rv>
+        <span class="k"><b>03</b> — Selected projects</span><span class="rule"></span><span class="k">Full stack · AI · Platforms</span>
+      </div>
+      <h2 class="display display--sm" id="projects-title" tabindex="-1" data-words>Things I've built.</h2>
+      <ul class="projects">
+        <li class="project project--flagship" data-rv>
+          <p class="project__meta"><span class="tag tag--live">Under production</span><span>Flagship · with Manikesh &amp; a mentor</span></p>
+          <h3>Lambda Earth</h3>
+          <p>Rated contests in the Codeforces tradition, with structured learning alongside.</p>
+          <p class="tags">Next.js · Fastify · TypeScript · PostgreSQL · Docker Compose · Grafana</p>
+          <p class="project__links"><button class="btn btn--sm" type="button" data-case="case-lambda">Case study</button><a class="link" href="https://www.lambdaearth.com/" target="_blank" rel="noopener">lambdaearth.com<svg width="10" height="10" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+        </li>
+        <li class="project" data-rv>
+          <p class="project__meta"><span class="tag">RAG · 92% accurate</span></p>
+          <h3>Gas Turbine Maintenance Assistant</h3>
+          <p>Answers only from a 60-page GE manual, cites the page, and says "Not found" instead of guessing.</p>
+          <p class="tags">Python · LangChain · ChromaDB · Gemini · FastAPI</p>
+          <p class="project__links"><button class="btn btn--sm" type="button" data-case="case-rag">Case study</button><a class="link" href="https://github.com/Sagar07Kr/gas-turbine-maintenance-assistant" target="_blank" rel="noopener">Code<svg width="10" height="10" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+        </li>
+        <li class="project" data-rv>
+          <p class="project__meta"><span class="tag">MERN · 17 endpoints</span></p>
+          <h3>EduFlow</h3>
+          <p>Course, batch and enrollment platform with JWT auth, admin and student roles, live seat counts and an admin analytics API.</p>
+          <p class="tags">React 19 · Vite · Node · Express 5 · MongoDB · JWT</p>
+          <p class="project__links"><button class="btn btn--sm" type="button" data-case="case-eduflow">Case study</button><a class="link" href="https://assignment-06-web-sem3.vercel.app" target="_blank" rel="noopener">Live<svg width="10" height="10" aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="link" href="https://github.com/Sagar07Kr/Assignment_06_web_sem3" target="_blank" rel="noopener">Code<svg width="10" height="10" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+        </li>
+      </ul>
+    </div>
+    <p class="vword" aria-hidden="true" style="--len:8">Projects</p>
+  </div>
+</section>
+
+<!-- ============================================================ 04 · Coding profiles (the giants) -->
+<section class="chapter chapter--coding" id="coding" data-chapter="3" aria-labelledby="coding-title">
+  <div class="stage">
+    <div class="copy copy--wide">
+      <div class="sec-head" data-rv>
+        <span class="k"><b>04</b> — Competitive programming</span><span class="rule"></span><span class="k">C++ · <span data-stat="updated">Updated Nov 2026</span></span>
+      </div>
+      <h2 class="display display--sm" id="coding-title" tabindex="-1" data-words>Constraints before code.</h2>
+      <p class="lede" data-rv>Nearly every solution in C++. <strong><span data-stat="total.solved">1,033</span>+ problems</strong> across three judges, and a goal that stays simple: become a genuinely good programmer.</p>
+      <ul class="judges">
+        <li class="judge" data-rv>
+          <a href="https://leetcode.com/u/SagarKr01/" target="_blank" rel="noopener" aria-label="LeetCode profile SagarKr01">
+            <p class="judge__head"><svg class="brand-ico" aria-hidden="true"><use href="#i-lc"/></svg>LeetCode<i>@SagarKr01</i></p>
+            <p class="judge__big"><span data-stat="lc.solved">511</span><small>solved</small></p>
+            <p class="judge__bar" aria-hidden="true"><i class="e" data-bar="lc.easy" style="--w:60.7%"></i><i class="m" data-bar="lc.medium" style="--w:37.2%"></i><i class="h" data-bar="lc.hard" style="--w:2.1%"></i></p>
+            <dl class="judge__row"><div><dt>Easy</dt><dd data-stat="lc.easy">310</dd></div><div><dt>Medium</dt><dd data-stat="lc.medium">190</dd></div><div><dt>Hard</dt><dd data-stat="lc.hard">11</dd></div></dl>
+            <dl class="judge__row"><div><dt>Rating</dt><dd data-stat="lc.rating">1,502</dd></div><div><dt>Top</dt><dd><span data-stat="lc.top">44.2</span>%</dd></div><div><dt>Streak</dt><dd><span data-stat="lc.streak">104</span>d</dd></div></dl>
+          </a>
+        </li>
+        <li class="judge" data-rv>
+          <a href="https://codeforces.com/profile/Sagar01Kr" target="_blank" rel="noopener" aria-label="Codeforces profile Sagar01Kr">
+            <p class="judge__head"><svg class="brand-ico" aria-hidden="true"><use href="#i-cf"/></svg>Codeforces<i>@Sagar01Kr</i></p>
+            <p class="judge__big"><span data-stat="cf.solved">522</span><small>solved</small></p>
+            <p class="judge__bar judge__bar--rating" aria-hidden="true"><i style="--w:var(--cf-w, 52%)"></i></p>
+            <dl class="judge__row"><div><dt>Rating</dt><dd data-stat="cf.rating">1,048</dd></div><div><dt>Max</dt><dd data-stat="cf.maxRating">1,161</dd></div><div><dt>Contests</dt><dd data-stat="cf.contests">38</dd></div></dl>
+            <dl class="judge__row"><div><dt>Rank</dt><dd class="cap" data-stat="cf.rank">newbie</dd></div><div><dt>Live</dt><dd class="live" data-live="cf">cached</dd></div></dl>
+          </a>
+        </li>
+        <li class="judge" data-rv>
+          <a href="https://www.codechef.com/users/sagar07_kr" target="_blank" rel="noopener" aria-label="CodeChef profile sagar07_kr">
+            <p class="judge__head"><svg class="brand-ico" aria-hidden="true"><use href="#i-cc"/></svg>CodeChef<i>@sagar07_kr</i></p>
+            <p class="judge__big"><span data-stat="cc.stars">2</span><small>★ peak</small></p>
+            <p class="judge__bar judge__bar--rating" aria-hidden="true"><i style="--w:72%"></i></p>
+            <dl class="judge__row"><div><dt>Peak rating</dt><dd data-stat="cc.maxRating">1,448</dd></div><div><dt>Current</dt><dd data-stat="cc.rating">1,375</dd></div><div><dt>Contests</dt><dd data-stat="cc.contests">21</dd></div></dl>
+          </a>
+        </li>
+      </ul>
+    </div>
+    <p class="vword" aria-hidden="true" style="--len:6">Coding</p>
+  </div>
+</section>
+
+<!-- ============================================================ 05 · Open source (Hand of God) -->
+<section class="chapter chapter--oss" id="open-source" data-chapter="4" aria-labelledby="oss-title">
+  <div class="stage">
+    <div class="copy copy--wide">
+      <div class="sec-head" data-rv>
+        <span class="k"><b>05</b> — Open source</span><span class="rule"></span><span class="k">github.com/Sagar07Kr</span>
+      </div>
+      <h2 class="display display--sm" id="oss-title" tabindex="-1" data-words>Shipping in public.</h2>
+      <dl class="stats stats--oss" data-rv>
+        <div><dt>Pull requests</dt><dd data-stat="gh.prs">24</dd></div>
+        <div><dt>Merged</dt><dd data-stat="gh.merged">7</dd></div>
+        <div><dt>In review</dt><dd data-stat="gh.open">7</dd></div>
+        <div><dt>Repositories</dt><dd data-stat="gh.repos">12</dd></div>
+      </dl>
+      <ul class="prs" data-rv id="pr-list" aria-label="Selected pull requests">
+        <li><a href="https://github.com/podman-desktop/podman-desktop/pull/20148" target="_blank" rel="noopener"><span class="st st--merged">Merged</span><b>podman-desktop</b><i>Remove previous listeners when re-attaching to a container</i></a></li>
+        <li><a href="https://github.com/openslop/openslop/pull/1054" target="_blank" rel="noopener"><span class="st st--merged">Merged</span><b>openslop</b><i>Edit a character from their chip in a prompt</i></a></li>
+        <li><a href="https://github.com/GoDiao/dreamcoder/pull/183" target="_blank" rel="noopener"><span class="st st--merged">Merged</span><b>dreamcoder</b><i>In-process teammates claim tasks from the team's task list</i></a></li>
+        <li><a href="https://github.com/darshi1337/apogee/pull/481" target="_blank" rel="noopener"><span class="st st--merged">Merged</span><b>apogee</b><i>Cap selected text at the pasted-text ceiling</i></a></li>
+        <li><a href="https://github.com/meshery-extensions/meshery-istio/pull/773" target="_blank" rel="noopener"><span class="st">Open</span><b>meshery</b><i>Upgrade Go to 1.27.3 across four Meshery extensions</i></a></li>
+        <li><a href="https://github.com/podman-desktop/podman-desktop/pull/19749" target="_blank" rel="noopener"><span class="st">Open</span><b>podman-desktop</b><i>Pick the latest catalog extension version by semver</i></a></li>
+      </ul>
+      <p class="more" data-rv><a class="link" href="https://github.com/search?q=is%3Apr+author%3ASagar07Kr+-user%3ASagar07Kr&amp;type=pullrequests" target="_blank" rel="noopener">All pull requests on GitHub<svg width="10" height="10" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+    </div>
+    <p class="vword" aria-hidden="true" style="--len:11">Open Source</p>
+  </div>
+</section>
+
+<!-- ============================================================ 06 · Stack (event horizon) -->
+<section class="chapter chapter--stack" id="stack" data-chapter="5" aria-labelledby="stack-title">
+  <div class="stage">
+    <div class="copy copy--wide">
+      <div class="sec-head" data-rv>
+        <span class="k"><b>06</b> — Tech stack</span><span class="rule"></span><span class="k">B.Tech CSE (AI &amp; ML) · 2nd year</span>
+      </div>
+      <h2 class="display display--sm" id="stack-title" tabindex="-1" data-words>Everything falls into place.</h2>
+      <div class="stack">
+        <div class="stack__group" data-rv>
+          <h3>Core</h3>
+          <ul class="pills pills--hot"><li>JavaScript</li><li>React</li><li>Node.js</li><li>Express.js</li><li>MongoDB</li></ul>
+        </div>
+        <div class="stack__group" data-rv>
+          <h3>Competitive programming</h3>
+          <ul class="pills pills--hot"><li>C++</li><li>STL</li><li>Data structures</li><li>Algorithms</li></ul>
+        </div>
+        <div class="stack__group" data-rv>
+          <h3>Shipped in projects</h3>
+          <ul class="pills"><li>Next.js</li><li>Fastify</li><li>TypeScript</li><li>PostgreSQL</li><li>Docker Compose</li><li>Grafana</li><li>Python</li><li>LangChain</li><li>ChromaDB</li><li>Gemini</li><li>FastAPI</li><li>Vite</li><li>JWT</li><li>Git</li></ul>
+        </div>
+        <div class="stack__group stack__edu" data-rv>
+          <h3>Education</h3>
+          <p><b>B.Tech, CSE (AI &amp; ML)</b><br>Mirai School of Technology · 2nd year</p>
+        </div>
+      </div>
+    </div>
+    <p class="vword" aria-hidden="true" style="--len:5">Stack</p>
+  </div>
+</section>
+
+</main>
+
+<footer class="manifesto" id="contact" aria-labelledby="contact-title">
+  <div class="manifesto__in">
+    <p class="k" data-rv><b>07</b> — Contact</p>
+    <h2 class="display display--quiet" id="contact-title" tabindex="-1" data-words>Let's build something that&nbsp;lasts.</h2>
+    <p class="lede" data-rv>Open to internships, team contests and open-source collaboration. The fastest way to reach me is one tap below.</p>
+    <ul class="contact" data-rv aria-label="Contact">
+      <li><a class="icon-btn" href="#contact" data-reveal="mail" aria-label="Email Sagar"><svg width="22" height="22" aria-hidden="true"><use href="#i-mail"/></svg></a></li>
+      <li><a class="icon-btn" href="./resume/Sagar_Kumar_Resume.pdf" target="_blank" rel="noopener" aria-label="Resume (PDF)"><svg width="22" height="22" aria-hidden="true"><use href="#i-doc"/></svg></a></li>
+      <li><a class="icon-btn" href="#contact" data-reveal="tel" aria-label="Call Sagar"><svg width="22" height="22" aria-hidden="true"><use href="#i-phone"/></svg></a></li>
+      <li><a class="icon-btn" href="https://www.linkedin.com/in/sagar-kumar-07a652381/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg class="brand-ico" aria-hidden="true"><use href="#i-in"/></svg></a></li>
+      <li><a class="icon-btn" href="https://github.com/Sagar07Kr" target="_blank" rel="noopener" aria-label="GitHub"><svg width="22" height="22" aria-hidden="true"><use href="#i-github"/></svg></a></li>
+      <li><a class="icon-btn" href="https://leetcode.com/u/SagarKr01/" target="_blank" rel="noopener" aria-label="LeetCode"><svg class="brand-ico" aria-hidden="true"><use href="#i-lc"/></svg></a></li>
+      <li><a class="icon-btn" href="https://codeforces.com/profile/Sagar01Kr" target="_blank" rel="noopener" aria-label="Codeforces"><svg class="brand-ico" aria-hidden="true"><use href="#i-cf"/></svg></a></li>
+      <li><a class="icon-btn" href="https://www.codechef.com/users/sagar07_kr" target="_blank" rel="noopener" aria-label="CodeChef"><svg class="brand-ico" aria-hidden="true"><use href="#i-cc"/></svg></a></li>
+    </ul>
+    <p class="colophon" data-rv>© 2026 Sagar Kumar · Built from scratch with WebGL: every planet, star and nebula here is drawn in code. Sizes and distances are compressed for the eye. <a href="#home" data-chapter-link="0">Back to the top ↑</a></p>
+  </div>
+</footer>
+
+<!-- ============================================================ case studies -->
+<dialog class="case" id="case-lambda" aria-labelledby="case-lambda-t">
+  <div class="case__in">
+    <header class="case__head">
+      <p class="k"><b>Flagship</b> — Under production · with Manikesh and a mentor</p>
+      <button class="case__close" type="button" data-close aria-label="Close case study">Close <kbd>Esc</kbd></button>
+    </header>
+    <h2 id="case-lambda-t">Lambda Earth</h2>
+    <p class="case__lede">A competitive programming and contest platform: rated contests in the Codeforces tradition, with structured learning alongside.</p>
+    <p class="case__links"><a class="btn" href="https://www.lambdaearth.com/" target="_blank" rel="noopener">Visit lambdaearth.com<svg width="10" height="10" aria-hidden="true"><use href="#i-arrow"/></svg></a><span class="note">The repository is private.</span></p>
+    <div class="case__grid">
+      <section><h3>Stack</h3><ul class="pills"><li>Next.js</li><li>Fastify</li><li>TypeScript</li><li>PostgreSQL</li><li>Docker Compose</li><li>Mailpit</li><li>Grafana</li><li>mise · pnpm</li></ul></section>
+      <section><h3>How it's built</h3>
+        <ul class="bullets">
+          <li>Next.js frontend and a Fastify API in TypeScript over PostgreSQL, served on one origin.</li>
+          <li>Built in <b>ten stages</b>, each tracked in a progress file and guided by a written build specification.</li>
+          <li>Documented architecture: services, the path of a submission, trust boundaries and the deployment layout, plus architecture decision records, an ERD and an API outline.</li>
+          <li>The whole stack runs locally with one Docker Compose command, including Mailpit for mail and Grafana for traces, metrics and logs.</li>
+          <li>Every tool version is pinned with mise and pnpm and checked against current releases and security advisories.</li>
+        </ul>
+      </section>
+      <section><h3>A submission's journey</h3>
+        <svg class="flow" viewBox="0 0 460 70" role="img" aria-labelledby="lf-t"><title id="lf-t">A submission travels from the Next.js site to the Fastify API, is stored in PostgreSQL, judged, and its verdict reaches the rated standings.</title>
+          <g font-family="JetBrains Mono, monospace" font-size="9" fill="#dfe7e0" text-anchor="middle">
+            <rect x="2" y="18" width="80" height="30" fill="none" stroke="#dfe7e0" stroke-opacity=".4"/><text x="42" y="37">Next.js</text>
+            <rect x="96" y="18" width="80" height="30" fill="none" stroke="#dfe7e0" stroke-opacity=".4"/><text x="136" y="37">Fastify API</text>
+            <rect x="190" y="18" width="80" height="30" fill="none" stroke="#dfe7e0" stroke-opacity=".4"/><text x="230" y="37">PostgreSQL</text>
+            <rect x="284" y="18" width="80" height="30" fill="none" stroke="#ff8a26" stroke-opacity=".7"/><text x="324" y="37">Judge</text>
+            <rect x="378" y="18" width="80" height="30" fill="none" stroke="#e0231c"/><text x="418" y="37">Standings</text>
+          </g>
+          <path d="M82 33h12M176 33h12M270 33h12M364 33h12" stroke="#e0231c"/></svg>
+      </section>
+    </div>
+  </div>
+</dialog>
+
+<dialog class="case" id="case-rag" aria-labelledby="case-rag-t">
+  <div class="case__in">
+    <header class="case__head">
+      <p class="k"><b>Generative AI</b> — Retrieval-augmented generation</p>
+      <button class="case__close" type="button" data-close aria-label="Close case study">Close <kbd>Esc</kbd></button>
+    </header>
+    <h2 id="case-rag-t">Gas Turbine Maintenance Assistant</h2>
+    <p class="case__lede">Maintenance engineers need fast, trustworthy answers from long manuals. A plain chatbot can invent values, so this assistant answers only from the document, cites where the answer is, and replies exactly "Not found" instead of guessing.</p>
+    <p class="case__links"><a class="btn" href="https://github.com/Sagar07Kr/gas-turbine-maintenance-assistant" target="_blank" rel="noopener"><svg width="14" height="14" aria-hidden="true"><use href="#i-github"/></svg>Source on GitHub</a></p>
+    <dl class="stats stats--case">
+      <div><dt>Answers correct</dt><dd>11/12</dd></div>
+      <div><dt>Pages correct</dt><dd>11/12</dd></div>
+      <div><dt>"Not found" correct</dt><dd>5/5</dd></div>
+      <div><dt>Document</dt><dd>60 pages</dd></div>
+    </dl>
+    <div class="case__grid">
+      <section><h3>Pipeline</h3>
+        <svg class="flow" viewBox="0 0 460 96" role="img" aria-labelledby="rf-t"><title id="rf-t">Ingestion: PDF to 500-character chunks with 50 overlap, Gemini embeddings, stored in ChromaDB. Query: question to FastAPI, top 5 chunks, Gemini structured output, then either an answer with verified page sources or exactly Not found.</title>
+          <g font-family="JetBrains Mono, monospace" font-size="8.5" fill="#dfe7e0" text-anchor="middle">
+            <rect x="2" y="4" width="70" height="26" fill="none" stroke="#dfe7e0" stroke-opacity=".4"/><text x="37" y="21">PDF</text>
+            <rect x="90" y="4" width="92" height="26" fill="none" stroke="#dfe7e0" stroke-opacity=".4"/><text x="136" y="21">chunks 500/50</text>
+            <rect x="200" y="4" width="112" height="26" fill="none" stroke="#dfe7e0" stroke-opacity=".4"/><text x="256" y="21">Gemini embeddings</text>
+            <rect x="330" y="4" width="128" height="26" fill="none" stroke="#ff8a26" stroke-opacity=".7"/><text x="394" y="21">ChromaDB</text>
+            <rect x="2" y="62" width="70" height="26" fill="none" stroke="#dfe7e0" stroke-opacity=".4"/><text x="37" y="79">Question</text>
+            <rect x="90" y="62" width="92" height="26" fill="none" stroke="#dfe7e0" stroke-opacity=".4"/><text x="136" y="79">top-5 chunks</text>
+            <rect x="200" y="62" width="112" height="26" fill="none" stroke="#dfe7e0" stroke-opacity=".4"/><text x="256" y="79">Gemini (structured)</text>
+            <rect x="330" y="62" width="128" height="26" fill="none" stroke="#e0231c"/><text x="394" y="79">answer | Not found</text>
+          </g>
+          <path d="M72 17h16M182 17h16M312 17h16M72 75h16M182 75h16M312 75h16M394 30v12H136v18" fill="none" stroke="#e0231c"/></svg>
+      </section>
+      <section><h3>What makes it trustworthy</h3>
+        <ul class="bullets">
+          <li>Every answer shows the <b>page, the document section and a short excerpt</b>. Code checks that the quoted excerpt really exists on that page, so the model cannot invent a source.</li>
+          <li>Sources are built in code from chunk metadata, never from model text. Section titles come from the PDF's own table of contents.</li>
+          <li>Small chunks are joined with their same-page neighbours so split tables keep their headers.</li>
+          <li>Index fingerprinting with a safe rebuild, retry with backoff for API limits, and a pytest suite with fake models, so tests make no API calls.</li>
+          <li>Runs in the terminal and as a web chat (FastAPI plus one HTML page with a 3D turbine background).</li>
+        </ul>
+      </section>
+      <section><h3>Measured honestly</h3>
+        <p>17 evaluation questions: 12 inside the document, 5 outside it (including an "ignore the document" override). The one miss was a short question that retrieved the wrong page and returned "Not found", which is a safe failure, not a made-up answer. A relevance cut-off was tested and rejected because the distance ranges overlap.</p>
+        <ul class="pills"><li>Python</li><li>LangChain</li><li>ChromaDB</li><li>Gemini</li><li>FastAPI</li><li>pytest</li><li>Three.js</li></ul>
+      </section>
+    </div>
+  </div>
+</dialog>
+
+<dialog class="case" id="case-eduflow" aria-labelledby="case-eduflow-t">
+  <div class="case__in">
+    <header class="case__head">
+      <p class="k"><b>Full stack</b> — MERN</p>
+      <button class="case__close" type="button" data-close aria-label="Close case study">Close <kbd>Esc</kbd></button>
+    </header>
+    <h2 id="case-eduflow-t">EduFlow</h2>
+    <p class="case__lede">Course enrollment and batch management: a React and Vite frontend on Vercel and a 17-endpoint Express and MongoDB REST API on Render, with JWT auth and admin and student roles.</p>
+    <p class="case__links">
+      <a class="btn" href="https://assignment-06-web-sem3.vercel.app" target="_blank" rel="noopener">Live demo<svg width="10" height="10" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <a class="btn" href="https://assignment-06-web-sem3.onrender.com/api/courses" target="_blank" rel="noopener">Live API<svg width="10" height="10" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <a class="btn" href="https://github.com/Sagar07Kr/Assignment_06_web_sem3" target="_blank" rel="noopener"><svg width="14" height="14" aria-hidden="true"><use href="#i-github"/></svg>Source</a>
+    </p>
+    <dl class="stats stats--case">
+      <div><dt>REST endpoints</dt><dd>17</dd></div>
+      <div><dt>Roles</dt><dd>2</dd></div>
+      <div><dt>JWT expiry</dt><dd>7 days</dd></div>
+      <div><dt>Collections</dt><dd>4</dd></div>
+    </dl>
+    <div class="case__grid">
+      <section><h3>Engineering highlights</h3>
+        <ul class="bullets">
+          <li><b>Security:</b> stateless JWT login and bcrypt hashing in a Mongoose pre-save hook. Public sign-up always creates a student, which blocks privilege escalation.</li>
+          <li><b>Business rules:</b> no duplicate enrollment in the same course (409), batch seat capacity counts only Active and Completed enrollments so a Dropped seat frees up, and courses or batches with dependent records cannot be deleted.</li>
+          <li><b>Live seats and analytics:</b> occupied seats and seats left per batch, plus an admin dashboard API (total courses, active batches, enrollments, most popular course).</li>
+          <li><b>Clean errors:</b> one error handler turns Mongoose cast, duplicate-key and validation errors into clean JSON.</li>
+          <li><b>SPA deployment:</b> a fetch client that injects the Bearer token, and Vercel rewrites so deep links survive a refresh.</li>
+        </ul>
+      </section>
+      <section><h3>API at a glance</h3>
+        <table class="api">
+          <tbody>
+            <tr><td>Auth</td><td>register · login · me</td><td>public / user</td></tr>
+            <tr><td>Courses</td><td>list + search · detail · batches with seats · create · update · delete</td><td>public / admin</td></tr>
+            <tr><td>Batches</td><td>create · update · delete · enrolled students</td><td>admin</td></tr>
+            <tr><td>Enrollments</td><td>enroll · my enrollments · update status</td><td>student / admin</td></tr>
+            <tr><td>Dashboard</td><td>totals and most popular course</td><td>admin</td></tr>
+          </tbody>
+        </table>
+      </section>
+      <section><h3>Scope, stated plainly</h3>
+        <p>In the UI today: course catalog, course details, registration and login with a persistent session. Batch enrollment, "My Enrollments" and the admin dashboard are complete in the API and are the next UI steps.</p>
+        <ul class="pills"><li>React 19</li><li>React Router</li><li>Vite</li><li>Node.js</li><li>Express 5</li><li>MongoDB</li><li>Mongoose</li><li>JWT</li><li>bcrypt</li><li>Vercel</li><li>Render</li></ul>
+      </section>
+    </div>
+  </div>
+</dialog>
+
+<div id="debug" class="debug" hidden></div>
+<noscript><style>.pre{display:none}[data-rv],.word{opacity:1!important;transform:none!important}.stage,.manifesto__in{opacity:1!important}</style></noscript>
+</body>
+</html>
