@@ -2,7 +2,7 @@
 
 A cinematic, scroll-driven portfolio built from scratch with **WebGL** (Three.js). Every planet, star and nebula is drawn in code — no raster images, no frameworks, just vanilla JS modules and hand-written GLSL.
 
-> **Live site →** _deploy URL here_
+> **Live site →** (https://sagar-steel.vercel.app/)
 
 ---
 
