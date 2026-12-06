@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-05",
+  "updated": "2026-12-06",
   "lc": {
     "solved": 511,
     "easy": 310,
@@ -11,11 +11,11 @@
     "streak": 104
   },
   "cf": {
-    "solved": 525,
-    "rating": 1048,
+    "solved": 527,
+    "rating": 1032,
     "maxRating": 1161,
     "rank": "newbie",
-    "contests": 38
+    "contests": 39
   },
   "cc": {
     "rating": 1403,
