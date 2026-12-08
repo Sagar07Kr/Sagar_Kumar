@@ -1,9 +1,9 @@
 {
-  "updated": "2026-12-07",
+  "updated": "2026-12-08",
   "lc": {
-    "solved": 511,
+    "solved": 512,
     "easy": 310,
-    "medium": 190,
+    "medium": 191,
     "hard": 11,
     "rating": 1502,
     "top": 44.24,
@@ -18,7 +18,7 @@
     "contests": 39
   },
   "cc": {
-    "rating": 1403,
+    "rating": 1405,
     "maxRating": 1454,
     "stars": 2,
     "contests": 22,
