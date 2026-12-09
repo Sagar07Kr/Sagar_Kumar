@@ -1,9 +1,9 @@
 {
-  "updated": "2026-12-08",
+  "updated": "2026-12-09",
   "lc": {
-    "solved": 512,
+    "solved": 513,
     "easy": 310,
-    "medium": 191,
+    "medium": 192,
     "hard": 11,
     "rating": 1502,
     "top": 44.24,
@@ -11,7 +11,7 @@
     "streak": 104
   },
   "cf": {
-    "solved": 527,
+    "solved": 529,
     "rating": 1032,
     "maxRating": 1161,
     "rank": "newbie",
@@ -22,7 +22,7 @@
     "maxRating": 1454,
     "stars": 2,
     "contests": 22,
-    "solved": 81
+    "solved": 84
   },
   "gh": {
     "prs": 24,
