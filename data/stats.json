@@ -1,9 +1,9 @@
 {
-  "updated": "2026-12-12",
+  "updated": "2026-12-13",
   "lc": {
-    "solved": 515,
+    "solved": 518,
     "easy": 311,
-    "medium": 193,
+    "medium": 196,
     "hard": 11,
     "rating": 1502,
     "top": 44.26,
@@ -11,7 +11,7 @@
     "streak": 104
   },
   "cf": {
-    "solved": 543,
+    "solved": 547,
     "rating": 1082,
     "maxRating": 1161,
     "rank": "newbie",
@@ -27,7 +27,7 @@
   "gh": {
     "prs": 24,
     "merged": 7,
-    "open": 7,
+    "open": 6,
     "repos": 12
   }
 }
